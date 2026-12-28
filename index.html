@@ -259,7 +259,7 @@ const grande=u=>u?u.replace('/upload/','/upload/c_limit,w_1000,q_auto,f_auto/'):
 
 /* ---------- utilidades do sistema administrativo ---------- */
 const SITE='https://donarobags.com.br',MFY_URL='https://meumenufy.com/minha-area';
-const FRAMES={site:['Site de vendas',()=>SITE],menufy:['Painel Menufy',()=>S.par?.menufyUrl||MFY_URL]};
+const FRAMES={site:['donarobags.com.br',()=>SITE],menufy:['Painel Menufy',()=>S.par?.menufyUrl||MFY_URL]};
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const dBR=d=>(d||'').split('-').reverse().join('/');
 const r2=x=>Math.round((Number(x)||0)*100)/100;
@@ -316,7 +316,7 @@ const ICONS={
  down:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>'
 };
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||''}</svg>`;
-const MENU=[['dash','Dashboard'],['vendas','Vendas'],['produtos','Produtos'],['insumos','Insumos'],['estoque','Estoque'],['clientes','Clientes'],['despesas','Despesas'],['relat','Relatórios'],['calc','Medidas'],['config','Ajustes'],['site','Site de vendas'],['menufy','Painel Menufy']];
+const MENU=[['dash','Dashboard'],['vendas','Vendas'],['produtos','Produtos'],['insumos','Insumos'],['estoque','Estoque'],['clientes','Clientes'],['despesas','Despesas'],['relat','Relatórios'],['calc','Medidas'],['config','Ajustes'],['site','donarobags.com.br'],['menufy','Painel Menufy']];
 const MOBILE=['dash','vendas','produtos','estoque'];
 let instalar=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalar=e;if(S.user)render();});
@@ -555,7 +555,7 @@ function vConfig(v){
   <div class="linha tot"><span>Custo de estrutura por hora</span><span>${brl(P.estH)}</span></div></div>
   ${lista('custosFixos','Custos fixos')}${lista('custosVariaveis','Custos variáveis')}
   <div class="mut" style="margin:0 4px 12px">Ao alterar qualquer valor, os preços de todos os produtos são recalculados na hora.</div>
-  <div class="card"><h2 style="margin-top:0">Aba do Menufy</h2><label>Endereço aberto na aba “Painel Menufy”<input id="mfy" inputmode="url" placeholder="${MFY_URL}" value="${esc(p.menufyUrl||'')}"></label><div class="mut" style="margin-top:6px">Deixe em branco para usar o padrão. As abas “Site de vendas” (donarobags.com.br) e “Painel Menufy” ficam no menu.</div></div>
+  <div class="card"><h2 style="margin-top:0">Aba do Menufy</h2><label>Endereço aberto na aba “Painel Menufy”<input id="mfy" inputmode="url" placeholder="${MFY_URL}" value="${esc(p.menufyUrl||'')}"></label><div class="mut" style="margin-top:6px">Deixe em branco para usar o padrão. As abas “donarobags.com.br” e “Painel Menufy” ficam no menu.</div></div>
   <div class="card"><h2 style="margin-top:0">Dados</h2><div class="acoes" style="margin:0">
   <button class="btn sec peq" id="bk">Baixar backup (JSON)</button>
   ${S.insumos.length||S.produtos.length?'':'<button class="btn peq" id="imp">Importar dados da planilha (arquivo)</button>'}
