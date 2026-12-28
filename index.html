@@ -144,6 +144,8 @@ svg.ic{width:20px;height:20px;flex:none}
   .card,.kpi,.tab{box-shadow:none;border:1px solid #ddd}
   .tab,.kpi,.card{break-inside:avoid}
 }
+.frame{width:100%;height:calc(100vh - 240px);min-height:460px;border:1px solid var(--lin);border-radius:14px;background:#fff;display:block}
+@media(min-width:900px){.frame{height:calc(100vh - 170px)}}
 </style>
 </head>
 <body>
@@ -256,7 +258,8 @@ const mini=(u,w=300)=>u?u.replace('/upload/',`/upload/c_fill,w_${w},h_${w},q_aut
 const grande=u=>u?u.replace('/upload/','/upload/c_limit,w_1000,q_auto,f_auto/'):'';
 
 /* ---------- utilidades do sistema administrativo ---------- */
-const SITE='https://donarobags.com.br';
+const SITE='https://donarobags.com.br',MFY_URL='https://meumenufy.com/minha-area';
+const FRAMES={site:['Site de vendas',()=>SITE],menufy:['Painel Menufy',()=>S.par?.menufyUrl||MFY_URL]};
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const dBR=d=>(d||'').split('-').reverse().join('/');
 const r2=x=>Math.round((Number(x)||0)*100)/100;
@@ -309,10 +312,11 @@ const ICONS={
  config:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
  site:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
  mais:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+ menufy:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.5L21 8H6"/>',
  down:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>'
 };
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||''}</svg>`;
-const MENU=[['dash','Dashboard'],['vendas','Vendas'],['produtos','Produtos'],['insumos','Insumos'],['estoque','Estoque'],['clientes','Clientes'],['despesas','Despesas'],['relat','Relatórios'],['calc','Medidas'],['config','Ajustes']];
+const MENU=[['dash','Dashboard'],['vendas','Vendas'],['produtos','Produtos'],['insumos','Insumos'],['estoque','Estoque'],['clientes','Clientes'],['despesas','Despesas'],['relat','Relatórios'],['calc','Medidas'],['config','Ajustes'],['site','Site de vendas'],['menufy','Painel Menufy']];
 const MOBILE=['dash','vendas','produtos','estoque'];
 let instalar=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalar=e;if(S.user)render();});
@@ -325,29 +329,32 @@ function render(){
     <button class="btn" id="entrar">Entrar com Google</button>${S.erro?`<div class="erro">${esc(S.erro)}</div>`:''}</div>`;
     $('#entrar').onclick=entrar;return;
   }
+  if(FRAMES[S.tab]&&S.framed===S.tab)return;
   const carregando=!['insumos','produtos','fichas','movimentacoes','par','vendas','despesas','clientes'].every(k=>S.pronto[k]);
   const nomes=Object.fromEntries(MENU.map(m=>[m[0],m[1]]));nomes.mais='Menu';
   const t=S.tab==='produtos'&&S.prodId?'Produto':nomes[S.tab];
-  const mfy=S.par?.menufyUrl;
   app.innerHTML=`<div class="shell"><aside class="side"><div class="brand"><img src="logo.png" alt=""><div><b>Dona Rô</b><small>Sistema de gestão</small></div></div>
   <div class="menu">${MENU.map(([k,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${ic(k)}${n}</button>`).join('')}</div>
-  <div class="side-bot"><a class="link" href="${SITE}" target="_blank" rel="noopener">${ic('site')}Site de vendas</a>
-  ${mfy?`<a class="link" href="${esc(mfy)}" target="_blank" rel="noopener">${ic('site')}Painel Menufy</a>`:''}
+  <div class="side-bot">
   ${instalar?`<button class="link" id="inst">${ic('down')}Instalar no computador</button>`:''}
   <div class="mut" style="padding:6px 12px;word-break:break-all">${esc(S.user.email)}</div></div></aside>
   <div class="content"><header><img class="hl" src="logo.png" alt=""><h1>${t}</h1></header><main id="vista">${carregando?'<div class="vazio">Carregando…</div>':''}</main></div></div>
   <nav class="bottom">${[...MOBILE,'mais'].map(k=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${ic(k)}${k==='mais'?'Mais':nomes[k]}</button>`).join('')}</nav>`;
-  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.prodId=null;render();scrollTo(0,0);});
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.framed=null;S.prodId=null;render();scrollTo(0,0);});
   $('#inst')?.addEventListener('click',async()=>{if(!instalar)return;instalar.prompt();await instalar.userChoice;instalar=null;render();});
   if(carregando)return;
   const v=$('#vista');
-  ({dash:vDash,vendas:vVendas,produtos:vProdutos,insumos:vInsumos,estoque:vEstoque,clientes:vClientes,despesas:vDespesas,relat:vRelat,calc:vCalc,config:vConfig,mais:vMais})[S.tab](v);
+  ({dash:vDash,vendas:vVendas,produtos:vProdutos,insumos:vInsumos,estoque:vEstoque,clientes:vClientes,despesas:vDespesas,relat:vRelat,calc:vCalc,config:vConfig,mais:vMais,site:v=>vFrame(v),menufy:v=>vFrame(v)})[S.tab](v);
   if(S.erro){v.insertAdjacentHTML('afterbegin',`<div class="card erro">${esc(S.erro)}</div>`);}
 }
+function vFrame(v){
+  const [nome,fn]=FRAMES[S.tab],url=fn();S.framed=S.tab;
+  v.innerHTML=`<div class="barra" style="margin-bottom:10px"><a class="btn sec peq" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none">Abrir em nova aba</a>
+  <span class="mut" style="flex:1;min-width:200px">Se a página ficar em branco, o ${esc(nome)} não permite abrir dentro de outro app. Use o botão ao lado.</span></div>
+  <iframe class="frame" src="${esc(url)}" title="${esc(nome)}" allow="clipboard-write"></iframe>`;
+}
 function vMais(v){
-  v.innerHTML=`<div class="lista">${MENU.filter(m=>!MOBILE.includes(m[0])).map(([k,n])=>`<div class="item" data-go="${k}">${ic(k)}<div class="meio"><div class="nome">${n}</div></div></div>`).join('')}
-  <a class="item" href="${SITE}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${ic('site')}<div class="meio"><div class="nome">Site de vendas</div><div class="sub">donarobags.com.br</div></div></a>
-  ${S.par?.menufyUrl?`<a class="item" href="${esc(S.par.menufyUrl)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${ic('site')}<div class="meio"><div class="nome">Painel Menufy</div></div></a>`:''}</div>`;
+  v.innerHTML=`<div class="lista">${MENU.filter(m=>!MOBILE.includes(m[0])).map(([k,n])=>`<div class="item" data-go="${k}">${ic(k)}<div class="meio"><div class="nome">${n}</div></div></div>`).join('')}</div>`;
   v.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{S.tab=e.dataset.go;render();scrollTo(0,0);});
 }
 
@@ -548,7 +555,7 @@ function vConfig(v){
   <div class="linha tot"><span>Custo de estrutura por hora</span><span>${brl(P.estH)}</span></div></div>
   ${lista('custosFixos','Custos fixos')}${lista('custosVariaveis','Custos variáveis')}
   <div class="mut" style="margin:0 4px 12px">Ao alterar qualquer valor, os preços de todos os produtos são recalculados na hora.</div>
-  <div class="card"><h2 style="margin-top:0">Atalhos</h2><label>Link do painel do Menufy (opcional)<input id="mfy" inputmode="url" placeholder="https://…" value="${esc(p.menufyUrl||'')}"></label><div class="mut" style="margin-top:6px">Aparece no menu como “Painel Menufy”. O site de vendas (donarobags.com.br) já está no menu.</div></div>
+  <div class="card"><h2 style="margin-top:0">Aba do Menufy</h2><label>Endereço aberto na aba “Painel Menufy”<input id="mfy" inputmode="url" placeholder="${MFY_URL}" value="${esc(p.menufyUrl||'')}"></label><div class="mut" style="margin-top:6px">Deixe em branco para usar o padrão. As abas “Site de vendas” (donarobags.com.br) e “Painel Menufy” ficam no menu.</div></div>
   <div class="card"><h2 style="margin-top:0">Dados</h2><div class="acoes" style="margin:0">
   <button class="btn sec peq" id="bk">Baixar backup (JSON)</button>
   ${S.insumos.length||S.produtos.length?'':'<button class="btn peq" id="imp">Importar dados da planilha (arquivo)</button>'}
