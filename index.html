@@ -552,6 +552,7 @@ function vConfig(v){
   <div class="card"><h2 style="margin-top:0">Dados</h2><div class="acoes" style="margin:0">
   <button class="btn sec peq" id="bk">Baixar backup (JSON)</button>
   ${S.insumos.length||S.produtos.length?'':'<button class="btn peq" id="imp">Importar dados da planilha (arquivo)</button>'}
+  <button class="btn sec peq" id="nomes">Atualizar nomes (arquivo)</button>
   <button class="btn perigo peq" id="sair">Sair</button></div><div class="mut" style="margin-top:8px">Conectado como ${esc(S.user.email)}</div></div>`;
   const salvar=async mut=>{const novo=structuredClone(p);mut(novo);await setDoc(doc(db,'config','parametros'),novo);};
   $('#ret').onchange=e=>salvar(n=>n.retirada=pn(e.target.value));
@@ -564,8 +565,22 @@ function vConfig(v){
   $('#bk').onclick=()=>{const blob=new Blob([JSON.stringify({geradoEm:new Date().toISOString(),insumos:S.insumos,produtos:S.produtos,fichas:S.fichas,movimentacoes:S.movs,vendas:S.vendas,despesas:S.despesas,clientes:S.clientes,parametros:S.par},null,1)],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='donaro-backup-'+hoje()+'.json';a.click();};
   $('#imp')?.addEventListener('click',importar);
+  $('#nomes').onclick=atualizarNomes;
 }
 
+async function atualizarNomes(){
+  const file=await new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>ok(i.files[0]);i.click();});
+  if(!file)return;
+  let seed;try{seed=JSON.parse(await file.text());}catch{return toast('Arquivo inválido');}
+  if(!seed.insumos||!seed.produtos)return toast('Este não é o arquivo de dados da Dona Rô');
+  const ops=[];
+  seed.insumos.forEach(x=>{const a=S.insumos.find(i=>i.id===x.id);if(a&&a.nome!==x.nome)ops.push(['insumos',x.id,x.nome]);});
+  seed.produtos.forEach(x=>{const a=S.produtos.find(i=>i.id===x.id);if(a&&a.nome!==x.nome)ops.push(['produtos',x.id,x.nome]);});
+  if(!ops.length)return toast('Os nomes já estão atualizados');
+  if(!confirm(`Atualizar ${ops.length} nome(s)? Preços, fotos e estoque não mudam.`))return;
+  const b=writeBatch(db);ops.forEach(([c,id,n])=>b.set(doc(db,c,id),{nome:n},{merge:true}));await b.commit();
+  toast(ops.length+' nome(s) atualizado(s)');
+}
 async function importar(){
   const file=await new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>ok(i.files[0]);i.click();});
   if(!file)return;
