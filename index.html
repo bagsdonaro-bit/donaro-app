@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b4506a">
+<title>Dona Rô</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--rosa:#b4506a;--rosa-esc:#8f3c53;--rosa-cl:#f6e3e8;--bg:#faf5f2;--card:#fff;--txt:#2b2326;--mut:#7d6f74;--lin:#eadfe2;--ok:#2e7d5b;--ruim:#c0392b;--aviso:#c27a12;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--rosa);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;flex:1;font-weight:650}
+header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--lin);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;padding:9px 2px 8px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button .i{font-size:20px;line-height:1}
+nav button.on{color:var(--rosa);font-weight:650}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(80,40,50,.07)}
+.lista{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:var(--r);padding:10px;box-shadow:0 1px 3px rgba(80,40,50,.07);cursor:pointer}
+.item .foto{width:62px;height:62px;border-radius:12px;background:var(--rosa-cl);flex:none;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--rosa)}
+.item .meio{flex:1;min-width:0}
+.item .nome{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .sub{font-size:13px;color:var(--mut)}
+.item .preco{font-weight:700;color:var(--rosa-esc);text-align:right;white-space:nowrap}
+.item .preco small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.busca{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--lin);font-size:16px;margin-bottom:12px;background:#fff}
+.fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--rosa);color:#fff;font-size:30px;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:7}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:600;background:var(--rosa);color:#fff}
+.btn.sec{background:var(--rosa-cl);color:var(--rosa-esc)}
+.btn.perigo{background:#fbe9e7;color:var(--ruim)}
+.btn.peq{padding:8px 12px;font-size:13px}
+.btn:disabled{opacity:.5}
+.linha{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--lin)}
+.linha:last-child{border-bottom:0}
+.linha.tot{font-weight:700;font-size:17px}
+.linha.pf{font-weight:800;font-size:19px;color:var(--rosa-esc)}
+.mut{color:var(--mut);font-size:13px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:650}
+.tag.ok{background:#e4f4ec;color:var(--ok)}.tag.repor{background:#fbe9e7;color:var(--ruim)}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.voltar{background:none;border:0;color:var(--rosa);font-size:15px;padding:4px 0 10px;font-weight:600}
+h2{font-size:17px;margin:4px 0 10px}
+.fotogrande{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:var(--rosa-cl);display:flex;align-items:center;justify-content:center;color:var(--rosa);font-size:44px;margin-bottom:10px}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,94vw);max-height:90vh;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(30,15,20,.5)}
+dialog form{padding:18px;display:flex;flex-direction:column;gap:12px}
+dialog h3{margin:0;font-size:18px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--lin);border-radius:10px;background:#fff;color:var(--txt);width:100%}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rodape{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+.login .logo{width:92px;height:92px;border-radius:24px;background:var(--rosa);color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:700}
+.erro{color:var(--ruim);font-size:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:#2b2326;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90vw}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res div{background:var(--rosa-cl);border-radius:12px;padding:12px}
+.res b{display:block;font-size:22px;color:var(--rosa-esc)}
+.res span{font-size:12px;color:var(--mut)}
+.edit{background:none;border:0;color:var(--rosa);font-size:13px;font-weight:600;padding:4px}
+.vazio{text-align:center;color:var(--mut);padding:30px 10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import {firebaseConfig,CLOUD_NAME,UPLOAD_PRESET,ALLOWED_EMAILS} from './firebase-config.js';
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,collection,doc,onSnapshot,setDoc,deleteDoc,writeBatch} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=(n,d=2)=>(Number(n)||0).toLocaleString('pt-BR',{maximumFractionDigits:d});
+const pn=v=>{const x=parseFloat(String(v).replace(',','.'));return isNaN(x)?0:x};
+const uid=()=>crypto.randomUUID().slice(0,8);
+const soma=l=>(l||[]).reduce((a,x)=>a+(Number(x.valor)||0),0);
+
+const S={user:null,erro:'',tab:'produtos',prodId:null,q:'',qi:'',insumos:[],produtos:[],fichas:[],movs:[],par:null,pronto:{}};
+let unsubs=[];
+
+/* ---------- cálculos (mesmas fórmulas do AppSheet) ---------- */
+const insBy=()=>Object.fromEntries(S.insumos.map(i=>[i.id,i]));
+function params(){
+  const p=S.par||{retirada:0,horas:1,custosFixos:[],custosVariaveis:[]};
+  const h=p.horas||1;
+  const valorHora=p.retirada/h,fixoH=soma(p.custosFixos)/h,varH=soma(p.custosVariaveis)/h;
+  return {p,valorHora,fixoH,varH,estH:fixoH+varH};
+}
+const custoUnit=i=>i.volumeEmb?i.valorPacote/i.volumeEmb:0;
+const areaM2=f=>f.tipoUso==='Área'?(Number(f.largCm)||0)*(Number(f.altCm)||0)/10000:0;
+const custoItem=(f,m)=>{const i=m[f.insumoId];if(!i)return 0;const c=custoUnit(i);return f.tipoUso==='Área'?areaM2(f)*c*f.qtd:f.qtd*c};
+const consumo=f=>f.tipoUso==='Área'?areaM2(f)*f.qtd:f.qtd;
+function custos(p){
+  const m=insBy(),P=params();
+  const ci=S.fichas.filter(f=>f.produtoId===p.id).reduce((a,f)=>a+custoItem(f,m),0);
+  const mo=p.tempoHoras*P.valorHora,es=p.tempoHoras*P.estH,total=ci+mo+es;
+  return {ci,mo,es,total,preco:total*(1+p.margem)};
+}
+function estoque(i){return S.movs.filter(x=>x.insumoId===i.id).reduce((a,x)=>a+(x.tipo==='Entrada'?x.qtd:-x.qtd),0)}
+
+/* ---------- login ---------- */
+onAuthStateChanged(auth,u=>{
+  unsubs.forEach(f=>f());unsubs=[];
+  if(u&&ALLOWED_EMAILS.includes(u.email)&&u.emailVerified){S.user=u;S.erro='';iniciar();}
+  else{
+    S.user=null;
+    if(u){S.erro='Esta conta ('+u.email+') não tem acesso ao app.';signOut(auth);}
+    render();
+  }
+});
+async function entrar(){
+  S.erro='';
+  try{await signInWithPopup(auth,new GoogleAuthProvider());}
+  catch(e){S.erro='Não foi possível entrar. Tente de novo.';render();}
+}
+function iniciar(){
+  const ouvir=(nome,fn)=>unsubs.push(onSnapshot(collection(db,nome),s=>{fn(s.docs.map(d=>({...d.data(),id:d.id})));S.pronto[nome]=true;render();},e=>{S.erro='Erro ao ler os dados: '+e.code;render();}));
+  ouvir('insumos',l=>S.insumos=l.sort((a,b)=>a.nome.localeCompare(b.nome,'pt')));
+  ouvir('produtos',l=>S.produtos=l.sort((a,b)=>a.nome.localeCompare(b.nome,'pt')));
+  ouvir('fichas',l=>S.fichas=l);
+  ouvir('movimentacoes',l=>S.movs=l.sort((a,b)=>(b.data||'').localeCompare(a.data||'')||(b.criadoEm||0)-(a.criadoEm||0)));
+  unsubs.push(onSnapshot(doc(db,'config','parametros'),d=>{S.par=d.exists()?d.data():null;S.pronto.par=true;render();}));
+  render();
+}
+
+/* ---------- utilidades de UI ---------- */
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600);}
+function modal(html,onSubmit){
+  const d=document.createElement('dialog');
+  d.innerHTML='<form method="dialog">'+html+'</form>';
+  document.body.appendChild(d);
+  d.addEventListener('close',()=>d.remove());
+  d.querySelector('[data-cancel]')?.addEventListener('click',e=>{e.preventDefault();d.close();});
+  d.querySelector('form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const fd=Object.fromEntries(new FormData(e.target));
+    const b=e.target.querySelector('[type=submit]');b.disabled=true;
+    try{const r=await onSubmit(fd,d);if(r!==false)d.close();}catch(err){toast('Erro: '+(err.message||err));}
+    b.disabled=false;
+  });
+  d.showModal();
+  return d;
+}
+const rodape=(ok='Salvar')=>`<div class="rodape"><button class="btn sec" data-cancel>Cancelar</button><button class="btn" type="submit">${ok}</button></div>`;
+const hoje=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+/* ---------- Cloudinary ---------- */
+async function reduzir(file,max=1400){
+  const url=URL.createObjectURL(file);
+  const img=await new Promise((ok,er)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=er;i.src=url;});
+  const k=Math.min(1,max/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',0.85));
+}
+async function enviarFoto(file){
+  const blob=await reduzir(file);
+  const fd=new FormData();fd.append('file',blob);fd.append('upload_preset',UPLOAD_PRESET);fd.append('folder','donaro');
+  const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,{method:'POST',body:fd});
+  if(!r.ok)throw new Error('falha ao enviar a foto');
+  return (await r.json()).secure_url;
+}
+const mini=(u,w=300)=>u?u.replace('/upload/',`/upload/c_fill,w_${w},h_${w},q_auto,f_auto/`):'';
+const grande=u=>u?u.replace('/upload/','/upload/c_limit,w_1000,q_auto,f_auto/'):'';
+
+/* ---------- telas ---------- */
+function render(){
+  const app=$('#app');
+  if(!S.user){
+    app.innerHTML=`<div class="login"><div class="logo">Rô</div><h1 style="margin:0">Dona Rô</h1><div class="mut">Preços, estoque e produção</div>
+    <button class="btn" id="entrar">Entrar com Google</button>${S.erro?`<div class="erro">${esc(S.erro)}</div>`:''}</div>`;
+    $('#entrar').onclick=entrar;return;
+  }
+  const carregando=!(S.pronto.insumos&&S.pronto.produtos&&S.pronto.fichas&&S.pronto.movimentacoes&&S.pronto.par);
+  const titulos={produtos:'Produtos',insumos:'Insumos',estoque:'Estoque',calc:'Calculadora',config:'Configurações'};
+  const t=S.tab==='produtos'&&S.prodId?'Produto':titulos[S.tab];
+  const abas=[['produtos','🧵','Produtos'],['insumos','📦','Insumos'],['estoque','📋','Estoque'],['calc','📐','Medidas'],['config','⚙️','Ajustes']];
+  app.innerHTML=`<header><h1>${t}</h1></header><main id="vista">${carregando?'<div class="vazio">Carregando…</div>':''}</main>
+  <nav>${abas.map(([k,i,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}"><span class="i">${i}</span>${n}</button>`).join('')}</nav>`;
+  app.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.prodId=null;render();scrollTo(0,0);});
+  if(carregando)return;
+  const v=$('#vista');
+  ({produtos:vProdutos,insumos:vInsumos,estoque:vEstoque,calc:vCalc,config:vConfig})[S.tab](v);
+  if(S.erro){v.insertAdjacentHTML('afterbegin',`<div class="card erro">${esc(S.erro)}</div>`);}
+}
+
+function vProdutos(v){
+  if(S.prodId)return vProduto(v);
+  const q=S.q.toLowerCase();
+  const l=S.produtos.filter(p=>p.nome.toLowerCase().includes(q));
+  v.innerHTML=`<input class="busca" id="q" placeholder="Buscar produto" value="${esc(S.q)}">
+  <div class="lista">${l.map(p=>{const c=custos(p);return `<div class="item" data-id="${esc(p.id)}">
+    ${p.fotoUrl?`<img class="foto" src="${esc(mini(p.fotoUrl,160))}" alt="" loading="lazy">`:'<div class="foto">👜</div>'}
+    <div class="meio"><div class="nome">${esc(p.nome)}</div><div class="sub">${num(p.tempoHoras,2)} h · margem ${num(p.margem*100,0)}%</div></div>
+    <div class="preco">${brl(c.preco)}<small>custo ${brl(c.total)}</small></div></div>`}).join('')||'<div class="vazio">Nenhum produto.</div>'}</div>
+  <button class="fab" id="novo">+</button>`;
+  $('#q').oninput=e=>{S.q=e.target.value;const pos=e.target.selectionStart;vProdutos(v);const q=$('#q');q.focus();q.setSelectionRange(pos,pos);};
+  v.querySelectorAll('.item').forEach(i=>i.onclick=()=>{S.prodId=i.dataset.id;render();scrollTo(0,0);});
+  $('#novo').onclick=()=>formProduto();
+}
+
+function formProduto(p){
+  modal(`<h3>${p?'Editar produto':'Novo produto'}</h3>
+  <label>Nome<input name="nome" required value="${esc(p?.nome||'')}"></label>
+  <div class="dois"><label>Tempo de produção (horas)<input name="tempo" inputmode="decimal" required value="${p?String(p.tempoHoras).replace('.',','):'1'}"></label>
+  <label>Margem (%)<input name="margem" inputmode="decimal" required value="${p?String(Math.round(p.margem*10000)/100).replace('.',','):'110'}"></label></div>
+  ${rodape()}`,async f=>{
+    const id=p?.id||uid();
+    await setDoc(doc(db,'produtos',id),{nome:f.nome.trim(),tempoHoras:pn(f.tempo),margem:pn(f.margem)/100,fotoUrl:p?.fotoUrl||''},{merge:true});
+    if(!p){S.prodId=id;}
+    toast('Produto salvo');
+  });
+}
+
+function vProduto(v){
+  const p=S.produtos.find(x=>x.id===S.prodId);
+  if(!p){S.prodId=null;return vProdutos(v);}
+  const c=custos(p),m=insBy(),P=params();
+  const fi=S.fichas.filter(f=>f.produtoId===p.id).sort((a,b)=>(m[a.insumoId]?.nome||'').localeCompare(m[b.insumoId]?.nome||'','pt'));
+  v.innerHTML=`<button class="voltar" id="v">‹ Produtos</button>
+  ${p.fotoUrl?`<img class="fotogrande" style="display:block" src="${esc(grande(p.fotoUrl))}" alt="">`:'<div class="fotogrande">👜</div>'}
+  <div class="acoes"><label class="btn sec peq" style="flex-direction:row;color:var(--rosa-esc)">📷 ${p.fotoUrl?'Trocar foto':'Adicionar foto'}<input type="file" id="foto" accept="image/*" hidden></label>
+  <button class="btn sec peq" id="ed">Editar</button><button class="btn perigo peq" id="ex">Excluir</button></div>
+  <div class="card"><h2 style="margin-top:0">${esc(p.nome)}</h2>
+  <div class="linha"><span>Insumos</span><span>${brl(c.ci)}</span></div>
+  <div class="linha"><span>Mão de obra (${num(p.tempoHoras,2)} h × ${brl(P.valorHora)})</span><span>${brl(c.mo)}</span></div>
+  <div class="linha"><span>Estrutura (${num(p.tempoHoras,2)} h × ${brl(P.estH)})</span><span>${brl(c.es)}</span></div>
+  <div class="linha tot"><span>Custo total</span><span>${brl(c.total)}</span></div>
+  <div class="linha"><span>Margem</span><span>${num(p.margem*100,0)}%</span></div>
+  <div class="linha pf"><span>Preço final</span><span>${brl(c.preco)}</span></div></div>
+  <button class="btn" id="prod" style="width:100%;margin-bottom:14px">🧵 Produzir (baixa do estoque)</button>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Ficha técnica</h2><button class="btn sec peq" id="add">+ Item</button></div>
+  ${fi.map(f=>{const i=m[f.insumoId];return `<div class="linha" data-f="${esc(f.id)}" style="cursor:pointer"><div><div>${esc(i?.nome||'(insumo removido)')}</div>
+    <div class="mut">${f.tipoUso==='Área'?`${num(f.qtd,2)}× ${num(f.largCm,1)} × ${num(f.altCm,1)} cm`:`${num(f.qtd,3)} ${esc(i?.unidade||'')}`}${f.obs?' · '+esc(f.obs):''}</div></div><div>${brl(custoItem(f,m))}</div></div>`}).join('')||'<div class="mut">Sem itens ainda.</div>'}</div>`;
+  $('#v').onclick=()=>{S.prodId=null;render();};
+  $('#ed').onclick=()=>formProduto(p);
+  $('#ex').onclick=async()=>{if(!confirm(`Excluir "${p.nome}" e toda a ficha técnica?`))return;
+    const b=writeBatch(db);fi.forEach(f=>b.delete(doc(db,'fichas',f.id)));b.delete(doc(db,'produtos',p.id));await b.commit();S.prodId=null;render();toast('Produto excluído');};
+  $('#add').onclick=()=>formFicha(p);
+  v.querySelectorAll('[data-f]').forEach(e=>e.onclick=()=>formFicha(p,S.fichas.find(f=>f.id===e.dataset.f)));
+  $('#prod').onclick=()=>produzir(p,fi);
+  $('#foto').onchange=async e=>{const file=e.target.files[0];if(!file)return;toast('Enviando foto…');
+    try{const url=await enviarFoto(file);await setDoc(doc(db,'produtos',p.id),{fotoUrl:url},{merge:true});toast('Foto salva');}catch(err){toast('Erro: '+err.message);}};
+}
+
+function formFicha(p,f){
+  const opts=S.insumos.map(i=>`<option value="${esc(i.id)}" ${f?.insumoId===i.id?'selected':''}>${esc(i.nome)} (${esc(i.unidade)})</option>`).join('');
+  const d=modal(`<h3>${f?'Editar item':'Novo item'} — ${esc(p.nome)}</h3>
+  <label>Insumo<select name="insumo" required>${opts}</select></label>
+  <label>Tipo de uso<select name="tipo"><option ${f?.tipoUso==='Área'?'selected':''}>Área</option><option ${f?.tipoUso==='Unidade'?'selected':''}>Unidade</option></select></label>
+  <label>Quantidade<input name="qtd" inputmode="decimal" required value="${f?String(f.qtd).replace('.',','):'1'}"></label>
+  <div class="dois" id="medidas"><label>Largura (cm)<input name="larg" inputmode="decimal" value="${f?.largCm??''}"></label><label>Altura (cm)<input name="alt" inputmode="decimal" value="${f?.altCm??''}"></label></div>
+  <label>Observação<input name="obs" value="${esc(f?.obs||'')}"></label>
+  ${f?'<button class="btn perigo peq" type="button" id="rm" style="align-self:flex-start">Excluir item</button>':''}${rodape()}`,async v=>{
+    const area=v.tipo==='Área';
+    if(area&&(!pn(v.larg)||!pn(v.alt)))throw new Error('Informe largura e altura');
+    await setDoc(doc(db,'fichas',f?.id||uid()),{produtoId:p.id,insumoId:v.insumo,tipoUso:v.tipo,qtd:pn(v.qtd),largCm:area?pn(v.larg):null,altCm:area?pn(v.alt):null,obs:v.obs.trim()});
+    toast('Item salvo');
+  });
+  const tg=()=>d.querySelector('#medidas').style.display=d.querySelector('[name=tipo]').value==='Área'?'':'none';
+  d.querySelector('[name=tipo]').onchange=tg;tg();
+  d.querySelector('#rm')?.addEventListener('click',async()=>{if(confirm('Excluir este item?')){await deleteDoc(doc(db,'fichas',f.id));d.close();toast('Item excluído');}});
+}
+
+function produzir(p,fi){
+  if(!fi.length)return toast('Esta ficha técnica está vazia.');
+  modal(`<h3>Produzir — ${esc(p.nome)}</h3><label>Quantas unidades?<input name="n" inputmode="numeric" value="1" required></label>
+  <div class="mut">Os insumos da ficha técnica serão baixados do estoque.</div>${rodape('Produzir')}`,async f=>{
+    const n=pn(f.n);if(n<=0)throw new Error('Quantidade inválida');
+    const need={};fi.forEach(x=>need[x.insumoId]=(need[x.insumoId]||0)+consumo(x)*n);
+    const falta=Object.entries(need).filter(([id,q])=>{const i=S.insumos.find(z=>z.id===id);return i&&estoque(i)<q-1e-9;}).map(([id])=>S.insumos.find(z=>z.id===id).nome);
+    if(falta.length&&!confirm('Estoque insuficiente de:\n• '+falta.join('\n• ')+'\n\nProduzir mesmo assim? O estoque ficará negativo.'))return false;
+    const b=writeBatch(db),t=Date.now();
+    Object.entries(need).forEach(([id,q],k)=>b.set(doc(db,'movimentacoes',uid()),{data:hoje(),insumoId:id,tipo:'Saída',qtd:Math.round(q*10000)/10000,motivo:`Produção: ${p.nome} ×${n}`,produtoId:p.id,criadoEm:t+k}));
+    await b.commit();toast('Produção registrada e estoque baixado');
+  });
+}
+
+function vInsumos(v){
+  const q=S.qi.toLowerCase();
+  const l=S.insumos.filter(i=>i.nome.toLowerCase().includes(q)||(i.categoria||'').toLowerCase().includes(q));
+  v.innerHTML=`<input class="busca" id="q" placeholder="Buscar insumo" value="${esc(S.qi)}">
+  <div class="lista">${l.map(i=>{const e=estoque(i),rep=e<=i.estoqueMin;return `<div class="item" data-id="${esc(i.id)}">
+    <div class="meio"><div class="nome">${esc(i.nome)}</div><div class="sub">${esc(i.categoria||'')} · ${brl(custoUnit(i))}/${esc(i.unidade)}</div></div>
+    <div class="preco">${num(e,2)} ${esc(i.unidade)}<small><span class="tag ${rep?'repor':'ok'}">${rep?'REPOR':'OK'}</span></small></div></div>`}).join('')||'<div class="vazio">Nenhum insumo.</div>'}</div>
+  <button class="fab" id="novo">+</button>`;
+  $('#q').oninput=e=>{S.qi=e.target.value;const pos=e.target.selectionStart;vInsumos(v);const x=$('#q');x.focus();x.setSelectionRange(pos,pos);};
+  v.querySelectorAll('.item').forEach(i=>i.onclick=()=>formInsumo(S.insumos.find(x=>x.id===i.dataset.id)));
+  $('#novo').onclick=()=>formInsumo();
+}
+
+function formInsumo(i){
+  const d=modal(`<h3>${i?'Editar insumo':'Novo insumo'}</h3>
+  <label>Nome<input name="nome" required value="${esc(i?.nome||'')}"></label>
+  <div class="dois"><label>Categoria<input name="cat" list="cats" value="${esc(i?.categoria||'')}"><datalist id="cats"><option>Tecido<option>Aviamento<option>Embalagem</datalist></label>
+  <label>Unidade<select name="un">${['m','m2','u'].map(u=>`<option ${i?.unidade===u?'selected':''}>${u}</option>`).join('')}</select></label></div>
+  <div class="dois"><label>Volume da embalagem<input name="vol" inputmode="decimal" required value="${i?String(i.volumeEmb).replace('.',','):'1'}"></label>
+  <label>Valor do pacote (R$)<input name="val" inputmode="decimal" required value="${i?String(i.valorPacote).replace('.',','):''}"></label></div>
+  <label>Estoque mínimo<input name="min" inputmode="decimal" value="${i?String(i.estoqueMin).replace('.',','):'2'}"></label>
+  <div class="mut" id="cu"></div>
+  ${i?`<div class="mut">Estoque atual: <b>${num(estoque(i),3)} ${esc(i.unidade)}</b></div><div class="acoes" style="margin:0"><button class="btn sec peq" type="button" id="mov">Entrada / saída</button><button class="btn perigo peq" type="button" id="rm">Excluir</button></div>`:''}
+  ${rodape()}`,async f=>{
+    await setDoc(doc(db,'insumos',i?.id||uid()),{nome:f.nome.trim(),categoria:f.cat.trim(),unidade:f.un,volumeEmb:pn(f.vol),valorPacote:pn(f.val),estoqueMin:pn(f.min)});
+    toast('Insumo salvo');
+  });
+  const cu=()=>{const vo=pn(d.querySelector('[name=vol]').value),va=pn(d.querySelector('[name=val]').value);d.querySelector('#cu').textContent='Custo unitário: '+brl(vo?va/vo:0)+' por '+d.querySelector('[name=un]').value;};
+  d.querySelectorAll('[name=vol],[name=val],[name=un]').forEach(e=>e.oninput=cu);cu();
+  d.querySelector('#mov')?.addEventListener('click',()=>{d.close();formMov(i);});
+  d.querySelector('#rm')?.addEventListener('click',async()=>{
+    const uso=S.fichas.filter(f=>f.insumoId===i.id).length;
+    if(uso)return toast(`Em uso em ${uso} ficha(s) técnica(s). Remova de lá primeiro.`);
+    if(confirm(`Excluir "${i.nome}"?`)){await deleteDoc(doc(db,'insumos',i.id));d.close();toast('Insumo excluído');}});
+}
+
+function vEstoque(v){
+  const m=insBy();
+  v.innerHTML=`<div class="acoes" style="margin-top:0"><button class="btn peq" id="nm">+ Movimentação</button><button class="btn sec peq" id="ct">Conferir estoque</button></div>
+  <div class="lista">${S.movs.slice(0,150).map(x=>`<div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(m[x.insumoId]?.nome||'(removido)')}</b>
+  <b style="color:${x.tipo==='Entrada'?'var(--ok)':'var(--ruim)'}">${x.tipo==='Entrada'?'+':'−'}${num(x.qtd,3)} ${esc(m[x.insumoId]?.unidade||'')}</b></div>
+  <div class="mut">${esc((x.data||'').split('-').reverse().join('/'))} · ${esc(x.motivo||x.tipo)}</div>
+  <button class="edit" data-del="${esc(x.id)}">Excluir lançamento</button></div>`).join('')||'<div class="vazio">Nenhuma movimentação ainda.<br>Use “Conferir estoque” para informar o que você tem hoje.</div>'}</div>`;
+  $('#nm').onclick=()=>formMov();
+  $('#ct').onclick=conferir;
+  v.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('Excluir este lançamento?')){await deleteDoc(doc(db,'movimentacoes',b.dataset.del));toast('Lançamento excluído');}});
+}
+
+function formMov(i){
+  const opts=S.insumos.map(x=>`<option value="${esc(x.id)}" ${i?.id===x.id?'selected':''}>${esc(x.nome)} (${esc(x.unidade)})</option>`).join('');
+  modal(`<h3>Nova movimentação</h3><label>Insumo<select name="i">${opts}</select></label>
+  <div class="dois"><label>Tipo<select name="t"><option>Entrada</option><option>Saída</option></select></label><label>Quantidade<input name="q" inputmode="decimal" required></label></div>
+  <label>Data<input type="date" name="d" value="${hoje()}" required></label>
+  <label>Motivo<input name="m" placeholder="Ex.: compra, perda, ajuste"></label>${rodape()}`,async f=>{
+    if(pn(f.q)<=0)throw new Error('Quantidade inválida');
+    await setDoc(doc(db,'movimentacoes',uid()),{data:f.d,insumoId:f.i,tipo:f.t,qtd:pn(f.q),motivo:f.m.trim()||f.t,criadoEm:Date.now()});
+    toast('Movimentação salva');
+  });
+}
+
+function conferir(){
+  modal(`<h3>Conferir estoque</h3><div class="mut">Informe quanto você tem agora de cada insumo. Só as linhas preenchidas geram um ajuste (entrada ou saída pela diferença).</div>
+  ${S.insumos.map(i=>`<label>${esc(i.nome)} — sistema: ${num(estoque(i),3)} ${esc(i.unidade)}<input name="c_${esc(i.id)}" inputmode="decimal" placeholder="quantidade real"></label>`).join('')}${rodape('Aplicar')}`,async f=>{
+    const b=writeBatch(db),t=Date.now();let n=0;
+    S.insumos.forEach((i,k)=>{const raw=f['c_'+i.id];if(raw===undefined||String(raw).trim()==='')return;
+      const dif=Math.round((pn(raw)-estoque(i))*10000)/10000;if(!dif)return;
+      b.set(doc(db,'movimentacoes',uid()),{data:hoje(),insumoId:i.id,tipo:dif>0?'Entrada':'Saída',qtd:Math.abs(dif),motivo:'Conferência de estoque',criadoEm:t+k});n++;});
+    if(!n)throw new Error('Nada para ajustar');
+    await b.commit();toast(n+' ajuste(s) lançado(s)');
+  });
+}
+
+function vCalc(v){
+  v.innerHTML=`<div class="card"><div class="dois"><label>Altura (cm)<input id="h" inputmode="decimal"></label><label>Comprimento (cm)<input id="c" inputmode="decimal"></label></div>
+  <label style="margin-top:10px">Largura (cm)<input id="l" inputmode="decimal"></label></div>
+  <div class="res"><div><span>Caixa de leite</span><b id="r1">—</b></div><div><span>Corte comprimento</span><b id="r2">—</b></div><div><span>Corte largura</span><b id="r3">—</b></div><div><span>Zíper</span><b id="r4">—</b></div></div>`;
+  const calc=()=>{
+    const gv=id=>$(id).value.trim()===''?null:pn($(id).value),h=gv('#h'),c=gv('#c'),l=gv('#l');
+    const f=x=>x==null?'—':num(x,2)+' cm';
+    const cx=h==null?null:h/2, cc=(c==null||h==null)?null:c+h+2, cl=(l==null||h==null)?0:2*l+2*h+2;
+    $('#r1').textContent=f(cx);$('#r2').textContent=f(cc);$('#r3').textContent=(l==null||h==null)?'—':f(cl);$('#r4').textContent=f(cc);
+  };
+  v.querySelectorAll('input').forEach(i=>i.oninput=calc);
+}
+
+function vConfig(v){
+  const P=params(),p=P.p;
+  const lista=(k,t)=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${t}</h2><button class="btn sec peq" data-add="${k}">+ Item</button></div>
+  ${(p[k]||[]).map((x,n)=>`<div class="linha" style="align-items:center;gap:8px"><input data-k="${k}" data-n="${n}" data-c="nome" value="${esc(x.nome)}" style="flex:1"><input data-k="${k}" data-n="${n}" data-c="valor" inputmode="decimal" value="${String(x.valor).replace('.',',')}" style="width:100px"><button class="edit" data-rm="${k}:${n}">✕</button></div>`).join('')}
+  <div class="linha tot"><span>Total mensal</span><span>${brl(soma(p[k]))}</span></div></div>`;
+  v.innerHTML=`<div class="card"><h2 style="margin-top:0">Mão de obra</h2>
+  <div class="dois"><label>Retirada mensal (R$)<input id="ret" inputmode="decimal" value="${String(p.retirada).replace('.',',')}"></label><label>Horas por mês<input id="hrs" inputmode="decimal" value="${String(p.horas).replace('.',',')}"></label></div>
+  <div class="linha" style="margin-top:8px"><span>Valor da hora</span><b>${brl(P.valorHora)}</b></div>
+  <div class="linha"><span>Custo fixo por hora</span><b>${brl(P.fixoH)}</b></div>
+  <div class="linha"><span>Custo variável por hora</span><b>${brl(P.varH)}</b></div>
+  <div class="linha tot"><span>Custo de estrutura por hora</span><span>${brl(P.estH)}</span></div></div>
+  ${lista('custosFixos','Custos fixos')}${lista('custosVariaveis','Custos variáveis')}
+  <div class="mut" style="margin:0 4px 12px">Ao alterar qualquer valor, os preços de todos os produtos são recalculados na hora.</div>
+  <div class="card"><h2 style="margin-top:0">Dados</h2><div class="acoes" style="margin:0">
+  <button class="btn sec peq" id="bk">Baixar backup (JSON)</button>
+  ${S.insumos.length||S.produtos.length?'':'<button class="btn peq" id="imp">Importar dados da planilha (arquivo)</button>'}
+  <button class="btn perigo peq" id="sair">Sair</button></div><div class="mut" style="margin-top:8px">Conectado como ${esc(S.user.email)}</div></div>`;
+  const salvar=async mut=>{const novo=structuredClone(p);mut(novo);await setDoc(doc(db,'config','parametros'),novo);};
+  $('#ret').onchange=e=>salvar(n=>n.retirada=pn(e.target.value));
+  $('#hrs').onchange=e=>{if(pn(e.target.value)<=0){toast('Horas deve ser maior que zero');return render();}salvar(n=>n.horas=pn(e.target.value));};
+  v.querySelectorAll('input[data-k]').forEach(e=>e.onchange=()=>salvar(n=>n[e.dataset.k][e.dataset.n][e.dataset.c]=e.dataset.c==='valor'?pn(e.value):e.value.trim()));
+  v.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>salvar(n=>(n[b.dataset.add]=n[b.dataset.add]||[]).push({nome:'Novo item',valor:0})));
+  v.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const[k,n]=b.dataset.rm.split(':');if(confirm('Remover este item?'))salvar(x=>x[k].splice(+n,1));});
+  $('#sair').onclick=()=>signOut(auth);
+  $('#bk').onclick=()=>{const blob=new Blob([JSON.stringify({geradoEm:new Date().toISOString(),insumos:S.insumos,produtos:S.produtos,fichas:S.fichas,movimentacoes:S.movs,parametros:S.par},null,1)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='donaro-backup-'+hoje()+'.json';a.click();};
+  $('#imp')?.addEventListener('click',importar);
+}
+
+async function importar(){
+  const file=await new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>ok(i.files[0]);i.click();});
+  if(!file)return;
+  let seed;try{seed=JSON.parse(await file.text());}catch{return toast('Arquivo inválido');}
+  if(!seed.insumos||!seed.produtos||!seed.fichas||!seed.parametros)return toast('Este não é o arquivo de dados da Dona Rô');
+  if(!confirm(`Importar ${seed.insumos.length} insumos, ${seed.produtos.length} produtos e ${seed.fichas.length} itens de ficha técnica?`))return;
+  toast('Importando…');
+  const ops=[];
+  seed.insumos.forEach(x=>{const{id,...r}=x;ops.push(['insumos',id,r]);});
+  seed.produtos.forEach(x=>{const{id,...r}=x;ops.push(['produtos',id,r]);});
+  seed.fichas.forEach(x=>{const{id,...r}=x;ops.push(['fichas',id,r]);});
+  ops.push(['config','parametros',seed.parametros]);
+  for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(([c,id,r])=>b.set(doc(db,c,id),r));await b.commit();}
+  toast('Importação concluída');
+}
+
+if('serviceWorker' in navigator){/* sem cache offline: os dados são sempre os mais recentes */}
+</script>
+</body>
+</html>

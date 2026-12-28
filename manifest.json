@@ -1,0 +1,16 @@
+{
+  "name": "Dona Rô",
+  "short_name": "Dona Rô",
+  "description": "Precificação, estoque e produção das necessaires Dona Rô",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf5f2",
+  "theme_color": "#b4506a",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
