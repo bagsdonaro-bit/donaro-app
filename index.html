@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#b4506a">
+<meta name="theme-color" content="#f9f5f2">
 <title>Dona Rô</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--rosa:#b4506a;--rosa-esc:#8f3c53;--rosa-cl:#f6e3e8;--bg:#faf5f2;--card:#fff;--txt:#2b2326;--mut:#7d6f74;--lin:#eadfe2;--ok:#2e7d5b;--ruim:#c0392b;--aviso:#c27a12;--r:14px}
+:root{--rosa:#715943;--rosa-esc:#5a4535;--rosa-cl:#ece3d9;--sage:#c1cec8;--bg:#f9f5f2;--card:#fff;--txt:#3b2f27;--mut:#8a7b70;--lin:#e6dcd3;--ok:#4f7566;--ruim:#c0392b;--aviso:#c27a12;--r:14px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:5;background:var(--rosa);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--rosa-esc);border-bottom:1px solid var(--lin);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
 header h1{font-size:18px;margin:0;flex:1;font-weight:650}
-header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:14px}
+header .hl{width:34px;height:34px;border-radius:50%;flex:none}
+header button{background:var(--rosa-cl);color:var(--rosa-esc);border:0;border-radius:10px;padding:8px 12px;font-size:14px}
 main{max-width:760px;margin:0 auto;padding:14px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--lin);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
 nav button{flex:1;border:0;background:none;padding:9px 2px 8px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button .i{font-size:20px;line-height:1}
 nav button.on{color:var(--rosa);font-weight:650}
-.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(80,40,50,.07)}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(90,69,53,.08)}
 .lista{display:flex;flex-direction:column;gap:10px}
-.item{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:var(--r);padding:10px;box-shadow:0 1px 3px rgba(80,40,50,.07);cursor:pointer}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:var(--r);padding:10px;box-shadow:0 1px 3px rgba(90,69,53,.08);cursor:pointer}
 .item .foto{width:62px;height:62px;border-radius:12px;background:var(--rosa-cl);flex:none;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--rosa)}
 .item .meio{flex:1;min-width:0}
 .item .nome{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -43,7 +44,7 @@ nav button.on{color:var(--rosa);font-weight:650}
 .linha.pf{font-weight:800;font-size:19px;color:var(--rosa-esc)}
 .mut{color:var(--mut);font-size:13px}
 .tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:650}
-.tag.ok{background:#e4f4ec;color:var(--ok)}.tag.repor{background:#fbe9e7;color:var(--ruim)}
+.tag.ok{background:#e3ebe7;color:var(--ok)}.tag.repor{background:#fbe9e7;color:var(--ruim)}
 .acoes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .voltar{background:none;border:0;color:var(--rosa);font-size:15px;padding:4px 0 10px;font-weight:600}
 h2{font-size:17px;margin:4px 0 10px}
@@ -57,7 +58,7 @@ input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px s
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rodape{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
 .login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
-.login .logo{width:92px;height:92px;border-radius:24px;background:var(--rosa);color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:700}
+.login .logo{width:170px;height:170px;border-radius:50%;box-shadow:0 4px 18px rgba(113,89,67,.18)}
 .erro{color:var(--ruim);font-size:14px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:#2b2326;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:90vw}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -177,7 +178,7 @@ const grande=u=>u?u.replace('/upload/','/upload/c_limit,w_1000,q_auto,f_auto/'):
 function render(){
   const app=$('#app');
   if(!S.user){
-    app.innerHTML=`<div class="login"><div class="logo">Rô</div><h1 style="margin:0">Dona Rô</h1><div class="mut">Preços, estoque e produção</div>
+    app.innerHTML=`<div class="login"><img class="logo" src="logo.png" alt="Dona Rô"><h1 style="margin:0;display:none">Dona Rô</h1><div class="mut">Preços, estoque e produção</div>
     <button class="btn" id="entrar">Entrar com Google</button>${S.erro?`<div class="erro">${esc(S.erro)}</div>`:''}</div>`;
     $('#entrar').onclick=entrar;return;
   }
@@ -185,7 +186,7 @@ function render(){
   const titulos={produtos:'Produtos',insumos:'Insumos',estoque:'Estoque',calc:'Calculadora',config:'Configurações'};
   const t=S.tab==='produtos'&&S.prodId?'Produto':titulos[S.tab];
   const abas=[['produtos','🧵','Produtos'],['insumos','📦','Insumos'],['estoque','📋','Estoque'],['calc','📐','Medidas'],['config','⚙️','Ajustes']];
-  app.innerHTML=`<header><h1>${t}</h1></header><main id="vista">${carregando?'<div class="vazio">Carregando…</div>':''}</main>
+  app.innerHTML=`<header><img class="hl" src="logo.png" alt=""><h1>${t}</h1></header><main id="vista">${carregando?'<div class="vazio">Carregando…</div>':''}</main>
   <nav>${abas.map(([k,i,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}"><span class="i">${i}</span>${n}</button>`).join('')}</nav>`;
   app.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.prodId=null;render();scrollTo(0,0);});
   if(carregando)return;
