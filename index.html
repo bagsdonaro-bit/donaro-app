@@ -348,7 +348,14 @@ function render(){
   if(S.erro){v.insertAdjacentHTML('afterbegin',`<div class="card erro">${esc(S.erro)}</div>`);}
 }
 function vFrame(v){
-  const [nome,fn]=FRAMES[S.tab],url=fn();S.framed=S.tab;
+  const [nome,fn]=FRAMES[S.tab],url=fn();
+  if(S.tab==='menufy'){
+    v.innerHTML=`<div class="card" style="max-width:560px"><h2 style="margin-top:0">Painel Menufy</h2>
+    <div class="mut" style="font-size:14px;margin-bottom:12px">O Menufy precisa abrir na própria janela para manter o login e o que você edita. Dentro do app (principalmente no iPad e no iPhone) o navegador apaga a sessão dele.</div>
+    <a class="btn" href="${esc(url)}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Abrir painel do Menufy</a></div>`;
+    return;
+  }
+  S.framed=S.tab;
   v.innerHTML=`<div class="barra" style="margin-bottom:10px"><a class="btn sec peq" href="${esc(url)}" target="_blank" rel="noopener" style="text-decoration:none">Abrir em nova aba</a>
   <span class="mut" style="flex:1;min-width:200px">Se a página ficar em branco, o ${esc(nome)} não permite abrir dentro de outro app. Use o botão ao lado.</span></div>
   <iframe class="frame" src="${esc(url)}" title="${esc(nome)}" allow="clipboard-write"></iframe>`;
